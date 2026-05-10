@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Memory Visualizer is a small vanilla JavaScript app for learning object references, shallow copies, mutations, and deep cloning."
+    />
+    <title>Memory Visualizer</title>
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+    <script src="./assets/js/main.js" defer></script>
+  </head>
+  <body>
+    <main class="app">
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Vanilla JS Mini Project</p>
+          <h1 id="page-title">Memory Visualizer</h1>
+          <p class="intro__text">
+            Explore how JavaScript objects behave when they are created, copied, mutated, and
+            deep-cloned.
+          </p>
+        </div>
+
+        <div class="actions" aria-label="Object actions">
+          <button class="button button--primary" type="button" data-action="create">
+            Create User
+          </button>
+          <button class="button" type="button" data-action="copy" disabled>Copy User</button>
+          <button class="button" type="button" data-action="mutate" disabled>Mutate Copy</button>
+          <button class="button" type="button" data-action="clone" disabled>Deep Clone</button>
+          <button class="button button--ghost" type="button" data-action="reset">Reset</button>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Object comparison">
+        <article class="panel">
+          <div class="panel__header">
+            <h2>Original Object</h2>
+            <span class="badge" data-original-badge>empty</span>
+          </div>
+          <pre class="code-block" data-original-output>{}</pre>
+        </article>
+
+        <article class="panel">
+          <div class="panel__header">
+            <h2>Copied Object</h2>
+            <span class="badge" data-copy-badge>empty</span>
+          </div>
+          <pre class="code-block" data-copy-output>{}</pre>
+        </article>
+      </section>
+
+      <section class="status-panel" aria-labelledby="status-title">
+        <div class="panel__header">
+          <h2 id="status-title">Heap Reference Status</h2>
+          <span class="badge badge--status" data-status-badge>ready</span>
+        </div>
+
+        <div class="reference-grid">
+          <div class="reference-card">
+            <span class="reference-card__label">Top-level object</span>
+            <strong data-top-level-status>Not created yet</strong>
+          </div>
+          <div class="reference-card">
+            <span class="reference-card__label">Nested address</span>
+            <strong data-address-status>Not created yet</strong>
+          </div>
+          <div class="reference-card">
+            <span class="reference-card__label">Latest action</span>
+            <strong data-latest-action>Press Create User</strong>
+          </div>
+        </div>
+
+        <ol class="timeline" data-timeline aria-label="Action history">
+          <li>App initialized. No object exists in memory yet.</li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>
